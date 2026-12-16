@@ -6,10 +6,10 @@ export function Promotion() {
       className="relative block w-[7.65rem] rotate-3 text-center text-brand-900 transition-transform duration-200 hover:rotate-0 focus-visible:rotate-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f8e5ac] motion-reduce:transition-none md:w-[9.35rem]"
     >
       <img
-        src="/images/alterations-coupon.jpg"
+        src="/images/alterations-coupon-transparent.webp"
         alt=""
-        width={961}
-        height={539}
+        width={600}
+        height={336}
         className="block h-auto w-full"
       />
       <span className="absolute inset-0 flex flex-col items-center justify-center">
