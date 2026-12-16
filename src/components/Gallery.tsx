@@ -1,288 +1,223 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 
 const galleryImages = [
   {
     src: "/images/demo-dressmaker.jpg",
     alt: "Garment alteration at a sewing machine by Koko Atelier, Galway",
-    caption: "At the worktable",
-    layout: "gallery-tile--portrait gallery-tile--lead",
-    depth: "gallery-media--deep",
-    position: "center"
+    caption: "At the worktable"
   },
   {
     src: "/images/demo-sewing-detail.jpg",
     alt: "Detailed clothing alteration work by Koko Atelier, Galway",
-    caption: "Careful stitching",
-    layout: "gallery-tile--portrait gallery-tile--bridal",
-    depth: "gallery-media--soft",
-    position: "center"
+    caption: "Careful stitching"
   },
   {
     src: "/images/red-ruffle-dress-detail.jpg",
     alt: "Occasion wear alteration detail by Koko Atelier, Galway",
-    caption: "Ruffle detail",
-    layout: "gallery-tile--portrait gallery-tile--project",
-    depth: "gallery-media--deep",
-    position: "center 58%"
+    caption: "Ruffle detail"
   },
   {
     src: "/images/white-flower-girl-dress-front.jpg",
     alt: "Bridal and occasion dress tailoring by Koko Atelier, Galway",
-    caption: "Sculptural florals",
-    layout: "gallery-tile--slender",
-    depth: "gallery-media--soft",
-    position: "center top"
+    caption: "Sculptural florals"
   },
   {
     src: "/images/white-bow-dress-back.jpg",
     alt: "Dress alteration with organza bow detail by Koko Atelier, Galway",
-    caption: "Organza volume",
-    layout: "gallery-tile--slender gallery-tile--tools",
-    depth: "gallery-media--deep",
-    position: "center top"
+    caption: "Organza volume"
   },
   {
     src: "/images/demo-vintage-atelier.jpg",
     alt: "Tailor fitting a garment at Koko Atelier, Galway",
-    caption: "A personal craft",
-    layout: "gallery-tile--slender",
-    depth: "gallery-media--deep",
-    position: "center"
+    caption: "A personal craft"
   },
   {
     src: "/images/white-rosette-dress-back.jpg",
     alt: "Bridal dress alteration finish by Koko Atelier, Galway",
-    caption: "Rosette finish",
-    layout: "gallery-tile--portrait gallery-tile--bridal",
-    depth: "gallery-media--soft",
-    position: "center 35%"
+    caption: "Rosette finish"
   },
   {
     src: "/images/demo-machine-work.jpg",
     alt: "Professional garment sewing at Koko Atelier, Galway",
-    caption: "Precision in every seam",
-    layout: "gallery-tile--slender gallery-tile--tools",
-    depth: "gallery-media--soft",
-    position: "center"
+    caption: "Precision in every seam"
   },
   {
     src: "/images/red-evening-dress.jpg",
     alt: "Evening dress tailoring by Koko Atelier, Galway",
-    caption: "Evening silhouette",
-    layout: "gallery-tile--slender",
-    depth: "gallery-media--deep",
-    position: "center top"
+    caption: "Evening silhouette"
   },
   {
     src: "/images/ivory-embellished-dress.jpg",
     alt: "Embellished dress alteration by Koko Atelier, Galway",
-    caption: "Embellished bodice",
-    layout: "gallery-tile--slender gallery-tile--tools",
-    depth: "gallery-media--soft",
-    position: "center top"
+    caption: "Embellished bodice"
   },
   {
     src: "/images/demo-fabric-detail.jpg",
     alt: "Fabric shaping during tailoring at Koko Atelier, Galway",
-    caption: "Fabric and form",
-    layout: "gallery-tile--portrait gallery-tile--project",
-    depth: "gallery-media--deep",
-    position: "center"
+    caption: "Fabric and form"
   },
   {
     src: "/images/cream-corduroy-trousers.webp",
     alt: "Cream corduroy trousers with waistband and pocket details on the atelier worktable",
-    caption: "Corduroy details",
-    layout: "gallery-tile--slender",
-    depth: "gallery-media--soft",
-    position: "center"
+    caption: "Corduroy details"
   },
   {
     src: "/images/black-beaded-dress-atelier.webp",
     alt: "Black beaded dress on a mannequin beside the counter at Koko Atelier, Galway",
-    caption: "Black beadwork",
-    layout: "gallery-tile--slender",
-    depth: "gallery-media--soft",
-    position: "center"
+    caption: "Black beadwork"
   },
   {
     src: "/images/atelier/black-rosette-trousers.webp",
     alt: "Black trousers with fabric rosette details hanging in the atelier",
-    caption: "Rosette details",
-    layout: "gallery-tile--slender",
-    depth: "gallery-media--soft",
-    position: "center"
+    caption: "Rosette details"
   },
   {
     src: "/images/atelier/red-satin-dress.webp",
     alt: "Red satin dress with thin straps displayed in the atelier",
-    caption: "Red satin",
-    layout: "gallery-tile--slender",
-    depth: "gallery-media--soft",
-    position: "center"
+    caption: "Red satin"
   },
   {
     src: "/images/atelier/blue-gold-embellished-dress.webp",
     alt: "Pale blue dress with gold embellishment around the neckline and waist",
-    caption: "Gold embellishment",
-    layout: "gallery-tile--slender",
-    depth: "gallery-media--soft",
-    position: "center"
+    caption: "Gold embellishment"
   },
   {
     src: "/images/atelier/leather-jacket-cuff.webp",
     alt: "Close-up of a black leather jacket cuff with a zip and press stud",
-    caption: "Leather cuff detail",
-    layout: "gallery-tile--slender",
-    depth: "gallery-media--soft",
-    position: "center"
+    caption: "Leather cuff detail"
   },
   {
     src: "/images/atelier/embroidered-navy-blazer.webp",
     alt: "Navy blazer with gold embroidered motifs and gold buttons on the worktable",
-    caption: "Embroidered tailoring",
-    layout: "gallery-tile--slender",
-    depth: "gallery-media--soft",
-    position: "center"
+    caption: "Embroidered tailoring"
   },
   {
     src: "/images/atelier/black-sequin-dress.webp",
     alt: "Black dress with large reflective sequins hanging in the fitting area",
-    caption: "Sequin finish",
-    layout: "gallery-tile--slender",
-    depth: "gallery-media--soft",
-    position: "center"
+    caption: "Sequin finish"
   },
   {
     src: "/images/atelier/pale-blue-occasion-dress.webp",
     alt: "Pale blue ruched occasion dress displayed on a mannequin at Koko Atelier",
-    caption: "Soft blue draping",
-    layout: "gallery-tile--slender",
-    depth: "gallery-media--soft",
-    position: "center"
+    caption: "Soft blue draping"
   },
   {
     src: "/images/atelier/ivory-dress-display.webp",
     alt: "Long ivory dress hanging beside the fitting curtain in the atelier",
-    caption: "Ivory silhouette",
-    layout: "gallery-tile--slender",
-    depth: "gallery-media--soft",
-    position: "center"
+    caption: "Ivory silhouette"
   },
   {
     src: "/images/atelier/pinned-jacket-lining.webp",
     alt: "Jacket sleeve lining held in place with coloured pins on the worktable",
-    caption: "Pinned with care",
-    layout: "gallery-tile--slender",
-    depth: "gallery-media--soft",
-    position: "center"
+    caption: "Pinned with care"
   },
   {
     src: "/images/atelier/embellished-black-waistband.webp",
     alt: "Black satin garment with a waistband decorated with silver-coloured stones",
-    caption: "Embellished waistband",
-    layout: "gallery-tile--slender",
-    depth: "gallery-media--soft",
-    position: "center"
+    caption: "Embellished waistband"
   },
   {
     src: "/images/atelier/navy-jacket-worktable.webp",
     alt: "Navy jacket panels laid out on the worktable beside the Koko sign",
-    caption: "At the cutting table",
-    layout: "gallery-tile--slender",
-    depth: "gallery-media--soft",
-    position: "center"
+    caption: "At the cutting table"
   },
   {
     src: "/images/atelier/floral-chiffon-dress.webp",
     alt: "Long chiffon dress with a blue and yellow floral print hanging in the atelier",
-    caption: "Floral chiffon",
-    layout: "gallery-tile--slender",
-    depth: "gallery-media--soft",
-    position: "center"
+    caption: "Floral chiffon"
   },
   {
     src: "/images/creative-team.jpg",
     alt: "Creative garment tailoring project by Koko Atelier, Galway",
-    caption: "Made together",
-    layout: "gallery-tile--landscape",
-    depth: "gallery-media--soft",
-    position: "center"
+    caption: "Made together"
   },
   {
     src: "/images/hero-video-poster.jpg",
     alt: "Clothing alterations and machine sewing at Koko Atelier, Galway",
-    caption: "In the making",
-    layout: "gallery-tile--cinematic",
-    depth: "gallery-media--deep",
-    position: "center"
+    caption: "In the making"
   }
 ];
 
 export function Gallery() {
   const galleryRef = useRef<HTMLDivElement>(null);
+  const [range, setRange] = useState({ first: 1, last: 1, atStart: true, atEnd: false });
 
   useEffect(() => {
-    const root = galleryRef.current;
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const track = galleryRef.current;
+    if (!track) return;
     let frame = 0;
 
-    const updateParallax = () => {
+    const updateRange = () => {
       frame = 0;
-
-      root?.querySelectorAll<HTMLElement>(".gallery-tile").forEach((tile) => {
-        const media = tile.querySelector<HTMLElement>(".gallery-media");
-
-        if (!media) return;
-
-        if (reduceMotion.matches) {
-          media.style.transform = "none";
-          return;
-        }
-
-        const bounds = tile.getBoundingClientRect();
-        const progress = Math.min(
-          1,
-          Math.max(
-            0,
-            (window.innerHeight - bounds.top) / (window.innerHeight + bounds.height)
-          )
-        );
-        const depth = media.classList.contains("gallery-media--deep") ? 64 : 40;
-        const offset = (progress - 0.5) * depth * 2;
-
-        media.style.transform = `translate3d(0, ${offset.toFixed(2)}px, 0) scale(1.08)`;
+      const bounds = track.getBoundingClientRect();
+      const visible = Array.from(track.children).flatMap((slide, index) => {
+        const rect = slide.getBoundingClientRect();
+        const overlap = Math.min(rect.right, bounds.right) - Math.max(rect.left, bounds.left);
+        return overlap >= rect.width / 2 ? [index + 1] : [];
       });
+      const next = {
+        first: visible[0] ?? 1,
+        last: visible.at(-1) ?? 1,
+        atStart: track.scrollLeft <= 2,
+        atEnd: track.scrollLeft >= track.scrollWidth - track.clientWidth - 2
+      };
+      setRange((current) =>
+        current.first === next.first && current.last === next.last &&
+        current.atStart === next.atStart && current.atEnd === next.atEnd
+          ? current : next
+      );
     };
-
-    const requestUpdate = () => {
-      if (!frame) frame = window.requestAnimationFrame(updateParallax);
+    const scheduleUpdate = () => {
+      if (!frame) frame = window.requestAnimationFrame(updateRange);
     };
-
-    updateParallax();
-    window.addEventListener("scroll", requestUpdate, { passive: true });
-    window.addEventListener("resize", requestUpdate);
-    reduceMotion.addEventListener("change", requestUpdate);
-
+    const observer = new ResizeObserver(scheduleUpdate);
+    observer.observe(track);
+    track.addEventListener("scroll", scheduleUpdate, { passive: true });
+    updateRange();
     return () => {
       window.cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", requestUpdate);
-      window.removeEventListener("resize", requestUpdate);
-      reduceMotion.removeEventListener("change", requestUpdate);
+      observer.disconnect();
+      track.removeEventListener("scroll", scheduleUpdate);
     };
   }, []);
 
+  const scrollToPhoto = (index: number) => {
+    const track = galleryRef.current;
+    const slide = track?.children[Math.max(0, Math.min(galleryImages.length - 1, index))] as HTMLElement | undefined;
+    if (!track || !slide) return;
+    track.scrollTo({
+      left: slide.offsetLeft,
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
+    });
+  };
+
+  const move = (direction: number) => {
+    const track = galleryRef.current;
+    const secondSlide = track?.children[1] as HTMLElement | undefined;
+    if (!track || !secondSlide) return;
+    const index = Math.round(track.scrollLeft / secondSlide.offsetLeft);
+    scrollToPhoto(index + direction);
+  };
+
+  const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+    event.preventDefault();
+    if (event.key === "Home") scrollToPhoto(0);
+    else if (event.key === "End") scrollToPhoto(galleryImages.length - 1);
+    else move(event.key === "ArrowLeft" ? -1 : 1);
+  };
+
+  const position = `${range.first}${range.last > range.first ? `–${range.last}` : ""} / ${galleryImages.length}`;
+
   return (
-    <section id="gallery" className="section-padding bg-slate-50">
+    <section id="gallery" aria-labelledby="gallery-heading" className="section-padding bg-slate-50">
       <div className="container-page">
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">
-            <p className="text-sm font-medium uppercase tracking-wider text-brand-600">
-              Our work
-            </p>
-            <h2 className="mt-2 text-3xl font-semibold md:text-4xl">
+            <h2 id="gallery-heading" className="text-3xl font-semibold md:text-4xl">
               Alterations made with care
             </h2>
             <p className="mt-3 text-slate-600">
@@ -290,7 +225,6 @@ export function Gallery() {
               each garment, from worktable details to finished pieces.
             </p>
           </div>
-
           <a
             href="https://www.instagram.com/koko_atelier_galway/"
             target="_blank"
@@ -301,50 +235,72 @@ export function Gallery() {
           </a>
         </div>
 
-        <div ref={galleryRef} className="gallery-grid mt-10">
-          {galleryImages.map((image) => (
+        <div
+          id="gallery-track"
+          ref={galleryRef}
+          className="gallery-track mt-8 rounded-xl"
+          role="group"
+          aria-roledescription="carousel"
+          aria-label="Atelier photos"
+          aria-describedby="gallery-help"
+          tabIndex={0}
+          onKeyDown={handleKeyDown}
+        >
+          {galleryImages.map((image, index) => (
             <figure
               key={image.src}
-              className={`gallery-tile ${image.layout}`}
+              className="gallery-slide"
+              role="group"
+              aria-roledescription="slide"
+              aria-label={`${index + 1} of ${galleryImages.length}`}
             >
-              <div className={`gallery-media ${image.depth}`}>
+              <div className="gallery-photo">
                 <img
                   src={image.src}
                   alt={image.alt}
-                  sizes="(min-width: 1024px) 50vw, (min-width: 640px) 50vw, 100vw"
                   loading="lazy"
                   decoding="async"
-                  className="h-full w-full object-cover"
-                  style={{ objectPosition: image.position }}
+                  className="h-full w-full object-contain"
                 />
               </div>
-              <figcaption className="gallery-caption">
+              <figcaption className="mt-3 text-sm font-medium text-brand-900">
                 {image.caption}
               </figcaption>
             </figure>
           ))}
         </div>
+
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
+          <p id="gallery-help" className="text-sm text-slate-600">
+            Swipe or use the arrows to explore.
+          </p>
+          <div className="flex items-center gap-3">
+            <p className="mr-1 min-w-16 text-center text-sm tabular-nums text-brand-700" aria-live="polite" aria-atomic="true">
+              {position}
+            </p>
+            <button
+              type="button"
+              aria-label="Previous photos"
+              aria-controls="gallery-track"
+              disabled={range.atStart}
+              onClick={() => move(-1)}
+              className="gallery-control"
+            >
+              <ChevronLeft size={20} aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              aria-label="Next photos"
+              aria-controls="gallery-track"
+              disabled={range.atEnd}
+              onClick={() => move(1)}
+              className="gallery-control"
+            >
+              <ChevronRight size={20} aria-hidden="true" />
+            </button>
+          </div>
+        </div>
       </div>
-
-      <style>{`
-        .gallery-tile {
-          isolation: isolate;
-        }
-
-        .gallery-media {
-          inset: -16%;
-          animation: none !important;
-          transform: translate3d(0, 0, 0) scale(1.08);
-          will-change: transform;
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-          .gallery-media {
-            transform: none;
-            will-change: auto;
-          }
-        }
-      `}</style>
     </section>
   );
 }
