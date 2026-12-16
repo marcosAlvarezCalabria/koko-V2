@@ -23,23 +23,31 @@ pnpm dev
 pnpm check
 ```
 
-## Review on Netlify staging
+## Koko V3 staging
 
-Production runs on Cloudflare Pages (`koko-v2-7fe`) from `main`. Publish to
-production only after Marcos approves the preview.
+Production runs on Cloudflare Pages (`koko-v2-7fe`) from `main`.
+Campaign changes live on the separate `codex/koko-v3-staging` branch.
+Do not merge into or push to `main` until Marcos approves the preview.
 
-The existing Netlify project `kokoatelier` is also used for a manual staging
-alias. These commands do not update its published deploy or the Cloudflare site:
+Create a separate Netlify project for staging and import the GitHub repository
+`marcosAlvarezCalabria/koko-V2` with these settings:
 
-```bash
-pnpm check
-node scripts/prepare-staging.mjs
-npx --yes netlify-cli@latest deploy --no-build --dir .netlify/staging --site c7e7fbaf-5b81-4347-b82a-0681fc0be906 --alias staging-koko-v2 --context deploy-preview
-```
+| Setting | Value |
+| --- | --- |
+| Branch to deploy | `codex/koko-v3-staging` |
+| Base directory | Repository root (leave empty) |
+| Build command | `pnpm build` |
+| Publish directory | `dist` |
 
-Review URL: https://staging-koko-v2--kokoatelier.netlify.app
+The new Netlify project's production branch must be `codex/koko-v3-staging`.
+"Production" in that project's dashboard refers only to the staging site,
+not the public Cloudflare website. Keep its assigned `netlify.app` address;
+do not attach `kokoatelier.ie` or `www.kokoatelier.ie` to this new project.
 
-The preparation script copies the build to `.netlify/staging` and adds a
-`noindex, nofollow` header only to that copy. The URL is shareable; it is not
-password protected. `.netlify` stays ignored by Git. Reuse the same alias for
-future reviews. Do not use `--prod` for this workflow.
+Once Git deployment is connected, pushes to `codex/koko-v3-staging` update
+the staging address automatically. `netlify.toml` configures the build and
+adds `X-Robots-Tag: noindex, nofollow` to Netlify responses. Cloudflare does
+not use that configuration file. `.netlify` stays ignored by Git.
+
+Validate each change with `pnpm check` before pushing the staging branch.
+The old Netlify project is not used by this workflow.
