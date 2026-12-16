@@ -92,6 +92,22 @@ const galleryImages = [
     position: "center"
   },
   {
+    src: "/images/cream-corduroy-trousers.webp",
+    alt: "Cream corduroy trousers with waistband and pocket details on the atelier worktable",
+    caption: "Corduroy details",
+    layout: "gallery-tile--slender",
+    depth: "gallery-media--soft",
+    position: "center"
+  },
+  {
+    src: "/images/black-beaded-dress-atelier.webp",
+    alt: "Black beaded dress on a mannequin beside the counter at Koko Atelier, Galway",
+    caption: "Black beadwork",
+    layout: "gallery-tile--slender",
+    depth: "gallery-media--soft",
+    position: "center"
+  },
+  {
     src: "/images/creative-team.jpg",
     alt: "Creative garment tailoring project by Koko Atelier, Galway",
     caption: "Made together",

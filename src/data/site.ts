@@ -51,7 +51,7 @@ export const priceGroups = [
   { category: "Tops, Blouses & Shirts", items: [{ service: "Hemming", price: "From €15" }, { service: "Taking in", price: "From €20" }, { service: "Sleeve shortening", price: "From €15" }, { service: "Buttons / minor repairs", price: "From €5" }] },
   { category: "Jackets & Coats", items: [{ service: "Sleeve shortening", price: "From €25" }, { service: "Taking in", price: "From €30" }, { service: "Zip replacement", price: "From €25" }, { service: "Lining repairs", price: "From €20" }] },
   { category: "Custom Tailoring", items: [{ service: "Custom garment creation", price: "From €120" }, { service: "Pattern making", price: "From €40" }, { service: "Bridal alterations", price: "From €60" }, { service: "Evening wear alterations", price: "From €40" }] },
-  { category: "Additional Services", items: [{ service: "Express service (24–48 hrs)", price: "+20%" }, { service: "Steaming / minor finishing", price: "From €5" }] }
+  { category: "Additional Services", items: [{ service: "Express service (24–48 hrs)", price: "+10%" }, { service: "Steaming / minor finishing", price: "From €5" }] }
 ];
 
 export const openingHours = [{ day: "Studio hours", hours: "To be confirmed" }];
