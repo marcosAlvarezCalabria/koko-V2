@@ -9,7 +9,7 @@ describe("Promotion", () => {
 
     expect(markup).toContain("3 for 2 on alterations");
     expect(markup).toContain(
-      "Get three alterations and pay for two. The lowest-priced alteration is free."
+      "Lowest-priced alteration free"
     );
   });
 
@@ -17,7 +17,7 @@ describe("Promotion", () => {
     const markup = renderToStaticMarkup(<Promotion />);
 
     expect(markup).toContain('href="#contact"');
-    expect(markup).toContain("Ask about the offer");
+    expect(markup).toContain('aria-label="Ask about the offer: 3 for 2 on alterations. The lowest-priced alteration is free."');
     expect(markup).not.toMatch(/<time\b|ends|expires|limited time|hurry/i);
   });
 });
