@@ -3,14 +3,15 @@ import { describe, expect, it } from "vitest";
 import { getServicePage, servicePages, servicePaths } from "./servicePages";
 
 describe("servicePages", () => {
-  it("defines the six local service routes we want Google to discover", () => {
+  it("defines the local service routes we want Google to discover", () => {
     expect(servicePaths).toEqual([
       "/clothing-alterations-galway/",
       "/bridal-alterations-galway/",
       "/dress-alterations-galway/",
       "/suit-alterations-galway/",
       "/trouser-jeans-alterations-galway/",
-      "/zip-repairs-galway/"
+      "/zip-repairs-galway/",
+      "/express-alterations-galway/"
     ]);
   });
 

@@ -137,6 +137,37 @@ export const servicePages: ServicePage[] = [
       { question: "Do you replace coat and jacket zips?", answer: "Yes, subject to an in-person assessment of the zip, garment construction and surrounding fabric." },
       { question: "How much does zip replacement cost?", answer: "Guide prices vary by garment. We confirm the final price after checking the zip length, type and installation required." }
     ]
+  },
+  {
+    slug: "express-alterations-galway",
+    shortName: "Express alterations",
+    title: "Express Alterations Galway | Koko Atelier",
+    description: "Express clothing alterations in Galway at Koko Atelier, Corbett Court. A 10% surcharge applies. Contact us to confirm availability and your collection time.",
+    heading: "Express alterations in Galway",
+    intro: [
+      "Need an alteration before an upcoming event or trip? Koko Atelier offers express clothing alterations in Galway, subject to availability, with a 10% surcharge on the alteration price. Contact us with your garment details and deadline before visiting.",
+      "Tell us what needs changing and when you need to collect the garment. We will assess the work, confirm whether express service is available and agree the collection time and final price before you leave it with us. You can find us at Unit 10, Corbett Court Shopping Centre, Williamsgate Street, Galway, H91 V5DX."
+    ],
+    image: "/images/services/express-service.webp",
+    imageAlt: "Express Service sign at Koko Atelier Galway showing the 10% surcharge",
+    services: [
+      "Trouser and jeans hems: ask about express availability",
+      "Dress and skirt alterations: timing depends on the fabric and finish",
+      "Sleeve and waist adjustments: assessed for your garment and deadline",
+      "Zip and minor garment repairs: timing confirmed after assessment"
+    ],
+    preparation: [
+      "Send a photo, describe the alteration and tell us your collection deadline by WhatsApp, or call the atelier.",
+      "Ask us to confirm availability before making a special trip for urgent work.",
+      "Bring the garment and any shoes or undergarments needed to check the fit.",
+      "Confirm the collection time and final price, including the 10% express surcharge, with us."
+    ],
+    faqs: [
+      { question: "Can you offer same-day alterations in Galway?", answer: "Please contact us with your garment and deadline. We cannot guarantee same-day service: the alteration, fabric, required materials and current workload affect the timing. We will confirm what is possible before accepting the work." },
+      { question: "How much does express service cost?", answer: "Express service adds a 10% surcharge to the alteration price. For example, an alteration quoted at €20 would cost €22 with express service. The final price is confirmed after assessment." },
+      { question: "Can every garment be altered urgently?", answer: "No. More involved work, delicate fabrics or alterations needing multiple fittings may require longer. Contact us so we can assess the garment and discuss a realistic collection time." },
+      { question: "How do I request an urgent alteration?", answer: "Call +353 85 200 9225 or send us a WhatsApp with a photo, the alteration you need and your deadline. We are at Unit 10, Corbett Court Shopping Centre, Williamsgate Street, Galway, H91 V5DX." }
+    ]
   }
 ];
 

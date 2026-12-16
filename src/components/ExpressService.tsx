@@ -13,20 +13,23 @@ export function ExpressService() {
             className="mx-auto w-full max-w-xs rounded-2xl"
           />
           <div className="max-w-lg">
-            <p className="text-sm font-medium uppercase tracking-wider text-brand-600">
-              Need it sooner?
-            </p>
-            <h2 id="express-service-title" className="mt-2 text-3xl font-semibold text-brand-900 md:text-4xl">
-              Express Service
+            <h2 id="express-service-title" className="text-3xl font-semibold text-brand-900 md:text-4xl">
+              Express Alterations in Galway
             </h2>
             <p className="mt-4 text-4xl font-semibold text-brand-900">+10%</p>
             <p className="mt-4 text-lg leading-8 text-slate-600">
-              Fast turnaround for selected urgent alterations, with a 10% surcharge.
-              Ask us about availability for your garment.
+              Need your garment sooner? Ask about express clothing alterations at our
+              Corbett Court atelier, with a 10% surcharge. Availability and collection
+              times are confirmed after assessment.
             </p>
-            <a href="#contact" className="primary-action mt-6">
-              Ask about express service
-            </a>
+            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <a href="#contact" className="primary-action">
+                Ask about express service
+              </a>
+              <a href="/express-alterations-galway/" className="inline-flex min-h-11 items-center font-semibold text-brand-900 underline underline-offset-4">
+                Explore express alterations
+              </a>
+            </div>
           </div>
         </div>
       </div>
