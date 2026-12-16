@@ -1,4 +1,3 @@
-import { Promotion } from "@/components/Promotion";
 import { businessInfo, siteConfig } from "@/data/site";
 
 const locationItems = [
@@ -17,7 +16,6 @@ export function LocationMarquee({ className = "" }: { className?: string }) {
         <div className="service-marquee__track service-marquee__track--slow flex w-max items-center">
           {[false, true].map((repeated) => (
             <div key={String(repeated)} aria-hidden={repeated} className="flex shrink-0 items-center gap-6 px-3 md:gap-8 md:px-4">
-              <Promotion repeated={repeated} />
               {locationItems.map((item) => (
                 <div key={item} className="flex shrink-0 items-center gap-4 md:gap-5">
                   <span className="whitespace-nowrap text-sm font-semibold uppercase tracking-[0.18em] text-white md:text-base">

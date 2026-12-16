@@ -91,6 +91,11 @@ body {
     will-change: auto;
   }
 }
+.promotion-cutout {
+  background: linear-gradient(135deg, #f8e5ac, #e7c675);
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+}
+
 .service-marquee {
   mask-image: linear-gradient(
     90deg,

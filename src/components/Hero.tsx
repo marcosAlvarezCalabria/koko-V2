@@ -4,6 +4,7 @@ import { useState } from "react";
 
 import { HeroVideo } from "@/components/HeroVideo";
 import { LocationMarquee } from "@/components/LocationMarquee";
+import { Promotion } from "@/components/Promotion";
 import { ServiceMarquee } from "@/components/ServiceMarquee";
 import { siteConfig } from "@/data/site";
 
@@ -25,7 +26,11 @@ export function Hero() {
         <ServiceMarquee className="py-4 md:py-5" />
       </div>
 
-      <div className="container-page relative flex min-h-[calc(100svh-4.5rem)] items-center">
+      <div className="absolute right-4 top-16 z-20 drop-shadow-lg md:right-8 md:top-20">
+        <Promotion />
+      </div>
+
+      <div className="container-page relative flex min-h-[calc(100svh-4.5rem)] items-center pb-16 pt-32 md:py-24">
         <div
           className={`max-w-2xl text-white transition-opacity duration-300 ease-out motion-reduce:opacity-100 motion-reduce:transition-none ${
             isLogoVisible ? "opacity-0" : "opacity-100"
