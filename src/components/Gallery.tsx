@@ -108,6 +108,102 @@ const galleryImages = [
     position: "center"
   },
   {
+    src: "/images/atelier/black-rosette-trousers.webp",
+    alt: "Black trousers with fabric rosette details hanging in the atelier",
+    caption: "Rosette details",
+    layout: "gallery-tile--slender",
+    depth: "gallery-media--soft",
+    position: "center"
+  },
+  {
+    src: "/images/atelier/red-satin-dress.webp",
+    alt: "Red satin dress with thin straps displayed in the atelier",
+    caption: "Red satin",
+    layout: "gallery-tile--slender",
+    depth: "gallery-media--soft",
+    position: "center"
+  },
+  {
+    src: "/images/atelier/blue-gold-embellished-dress.webp",
+    alt: "Pale blue dress with gold embellishment around the neckline and waist",
+    caption: "Gold embellishment",
+    layout: "gallery-tile--slender",
+    depth: "gallery-media--soft",
+    position: "center"
+  },
+  {
+    src: "/images/atelier/leather-jacket-cuff.webp",
+    alt: "Close-up of a black leather jacket cuff with a zip and press stud",
+    caption: "Leather cuff detail",
+    layout: "gallery-tile--slender",
+    depth: "gallery-media--soft",
+    position: "center"
+  },
+  {
+    src: "/images/atelier/embroidered-navy-blazer.webp",
+    alt: "Navy blazer with gold embroidered motifs and gold buttons on the worktable",
+    caption: "Embroidered tailoring",
+    layout: "gallery-tile--slender",
+    depth: "gallery-media--soft",
+    position: "center"
+  },
+  {
+    src: "/images/atelier/black-sequin-dress.webp",
+    alt: "Black dress with large reflective sequins hanging in the fitting area",
+    caption: "Sequin finish",
+    layout: "gallery-tile--slender",
+    depth: "gallery-media--soft",
+    position: "center"
+  },
+  {
+    src: "/images/atelier/pale-blue-occasion-dress.webp",
+    alt: "Pale blue ruched occasion dress displayed on a mannequin at Koko Atelier",
+    caption: "Soft blue draping",
+    layout: "gallery-tile--slender",
+    depth: "gallery-media--soft",
+    position: "center"
+  },
+  {
+    src: "/images/atelier/ivory-dress-display.webp",
+    alt: "Long ivory dress hanging beside the fitting curtain in the atelier",
+    caption: "Ivory silhouette",
+    layout: "gallery-tile--slender",
+    depth: "gallery-media--soft",
+    position: "center"
+  },
+  {
+    src: "/images/atelier/pinned-jacket-lining.webp",
+    alt: "Jacket sleeve lining held in place with coloured pins on the worktable",
+    caption: "Pinned with care",
+    layout: "gallery-tile--slender",
+    depth: "gallery-media--soft",
+    position: "center"
+  },
+  {
+    src: "/images/atelier/embellished-black-waistband.webp",
+    alt: "Black satin garment with a waistband decorated with silver-coloured stones",
+    caption: "Embellished waistband",
+    layout: "gallery-tile--slender",
+    depth: "gallery-media--soft",
+    position: "center"
+  },
+  {
+    src: "/images/atelier/navy-jacket-worktable.webp",
+    alt: "Navy jacket panels laid out on the worktable beside the Koko sign",
+    caption: "At the cutting table",
+    layout: "gallery-tile--slender",
+    depth: "gallery-media--soft",
+    position: "center"
+  },
+  {
+    src: "/images/atelier/floral-chiffon-dress.webp",
+    alt: "Long chiffon dress with a blue and yellow floral print hanging in the atelier",
+    caption: "Floral chiffon",
+    layout: "gallery-tile--slender",
+    depth: "gallery-media--soft",
+    position: "center"
+  },
+  {
     src: "/images/creative-team.jpg",
     alt: "Creative garment tailoring project by Koko Atelier, Galway",
     caption: "Made together",

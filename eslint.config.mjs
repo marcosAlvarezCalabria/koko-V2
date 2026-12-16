@@ -6,7 +6,7 @@ export default tseslint.config(
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
-    ignores: ["dist/**", ".astro/**", "node_modules/**", "postcss.config.cjs"]
+    ignores: ["dist/**", ".astro/**", ".netlify/**", "node_modules/**", "postcss.config.cjs"]
   },
   {
     files: ["**/*.{ts,tsx}"],
