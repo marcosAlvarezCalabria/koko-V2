@@ -21,13 +21,11 @@ export function Prices() {
           {priceGroups.map((group, index) => {
             const isOpen = openCategory === group.category;
             const panelId = `price-group-${index}`;
-            const isAdditionalServices = group.category === "Additional Services";
 
             return (
               <article
                 key={group.category}
-                id={isAdditionalServices ? "additional-services" : undefined}
-                className="scroll-mt-24 overflow-hidden rounded-2xl border bg-white transition-colors hover:border-brand-200"
+                className="overflow-hidden rounded-2xl border bg-white transition-colors hover:border-brand-200"
                 onPointerEnter={(event) => {
                   if (event.pointerType === "mouse") {
                     setOpenCategory(group.category);
@@ -78,18 +76,6 @@ export function Prices() {
                     />
                   </button>
                 </h3>
-
-                {isAdditionalServices && (
-                  <div className="border-t border-brand-100 bg-brand-50/50 p-5">
-                    <h4 className="text-lg font-semibold text-brand-900">3 for 2 on alterations</h4>
-                    <p className="mt-2 leading-7 text-slate-600">
-                      Get three alterations and pay for two. The lowest-priced alteration is free.
-                    </p>
-                    <a href="#contact" className="mt-3 inline-flex min-h-11 items-center font-semibold text-brand-900 underline underline-offset-4">
-                      Ask about the offer
-                    </a>
-                  </div>
-                )}
 
                 <div
                   id={panelId}
