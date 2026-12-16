@@ -235,70 +235,70 @@ export function Gallery() {
           </a>
         </div>
 
-        <div
-          id="gallery-track"
-          ref={galleryRef}
-          className="gallery-track mt-8 rounded-xl"
-          role="group"
-          aria-roledescription="carousel"
-          aria-label="Atelier photos"
-          aria-describedby="gallery-help"
-          tabIndex={0}
-          onKeyDown={handleKeyDown}
-        >
-          {galleryImages.map((image, index) => (
-            <figure
-              key={image.src}
-              className="gallery-slide"
-              role="group"
-              aria-roledescription="slide"
-              aria-label={`${index + 1} of ${galleryImages.length}`}
-            >
-              <div className="gallery-photo">
-                <img
-                  src={image.src}
-                  alt={image.alt}
-                  loading="lazy"
-                  decoding="async"
-                  className="h-full w-full object-contain"
-                />
-              </div>
-              <figcaption className="mt-3 text-sm font-medium text-brand-900">
-                {image.caption}
-              </figcaption>
-            </figure>
-          ))}
+        <div className="relative mt-8">
+          <div
+            id="gallery-track"
+            ref={galleryRef}
+            className="gallery-track rounded-xl"
+            role="group"
+            aria-roledescription="carousel"
+            aria-label="Atelier photos"
+            aria-describedby="gallery-help"
+            tabIndex={0}
+            onKeyDown={handleKeyDown}
+          >
+            {galleryImages.map((image, index) => (
+              <figure
+                key={image.src}
+                className="gallery-slide"
+                role="group"
+                aria-roledescription="slide"
+                aria-label={`${index + 1} of ${galleryImages.length}`}
+              >
+                <div className="gallery-photo">
+                  <img
+                    src={image.src}
+                    alt={image.alt}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-contain"
+                  />
+                </div>
+                <figcaption className="mt-3 text-sm font-medium text-brand-900">
+                  {image.caption}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+          <button
+            type="button"
+            aria-label="Previous photos"
+            aria-controls="gallery-track"
+            disabled={range.atStart}
+            onClick={() => move(-1)}
+            className="gallery-control absolute -left-3 top-1/2 z-10 -translate-y-1/2 shadow-md md:-left-5"
+          >
+            <ChevronLeft size={20} aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            aria-label="Next photos"
+            aria-controls="gallery-track"
+            disabled={range.atEnd}
+            onClick={() => move(1)}
+            className="gallery-control absolute -right-3 top-1/2 z-10 -translate-y-1/2 shadow-md md:-right-5"
+          >
+            <ChevronRight size={20} aria-hidden="true" />
+          </button>
         </div>
 
         <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
           <p id="gallery-help" className="text-sm text-slate-600">
             Swipe or use the arrows to explore.
           </p>
-          <div className="flex items-center gap-3">
-            <p className="mr-1 min-w-16 text-center text-sm tabular-nums text-brand-700" aria-live="polite" aria-atomic="true">
-              {position}
-            </p>
-            <button
-              type="button"
-              aria-label="Previous photos"
-              aria-controls="gallery-track"
-              disabled={range.atStart}
-              onClick={() => move(-1)}
-              className="gallery-control"
-            >
-              <ChevronLeft size={20} aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              aria-label="Next photos"
-              aria-controls="gallery-track"
-              disabled={range.atEnd}
-              onClick={() => move(1)}
-              className="gallery-control"
-            >
-              <ChevronRight size={20} aria-hidden="true" />
-            </button>
-          </div>
+          <p className="min-w-16 text-right text-sm tabular-nums text-brand-700" aria-live="polite" aria-atomic="true">
+            {position}
+          </p>
         </div>
       </div>
     </section>
