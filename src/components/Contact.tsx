@@ -47,7 +47,15 @@ export function Contact() {
           </div>
         </div>
 
-        <div className="grid gap-6 rounded-2xl bg-white/10 p-6 ring-1 ring-white/15 md:grid-cols-2 md:p-8">
+        <div id="hours" className="grid scroll-mt-24 gap-6 rounded-2xl bg-white/10 p-6 ring-1 ring-white/15 md:grid-cols-2 md:p-8">
+          <div className="rounded-xl bg-brand-50 p-5 text-brand-900 md:col-span-2" aria-labelledby="holiday-hours-heading">
+            <h3 id="holiday-hours-heading" className="text-lg font-semibold">Christmas &amp; New Year opening hours</h3>
+            <p className="mt-2 leading-7">
+              Our last working day is <time dateTime="2026-12-24" className="font-semibold">24 December 2026</time>.
+              {" "}We will be closed from <time dateTime="2026-12-25">25 December</time> to <time dateTime="2027-01-07">7 January</time> and
+              {" "}reopen on <time dateTime="2027-01-08" className="font-semibold">8 January 2027</time>.
+            </p>
+          </div>
           <div>
             <div className="flex items-center gap-2 text-brand-100">
               <MapPin size={18} aria-hidden="true" />
@@ -65,9 +73,9 @@ export function Contact() {
           <div>
             <div className="flex items-center gap-2 text-brand-100">
               <Clock size={18} aria-hidden="true" />
-              <h3 className="font-semibold text-white">Opening hours</h3>
+              <h3 className="font-semibold text-white">Regular opening hours</h3>
             </div>
-            <div id="hours" className="mt-4 space-y-3">
+            <div className="mt-4 space-y-3">
               {openingHours.map((item) => (
                 <div key={`${item.days}-${item.hours}`} className="flex justify-between gap-4 border-b border-white/15 pb-3 text-sm last:border-0 last:pb-0">
                   <span className="text-brand-100">{item.days}</span>
