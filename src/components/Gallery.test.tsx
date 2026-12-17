@@ -24,8 +24,8 @@ describe("Gallery", () => {
     expect(markup).toContain('aria-roledescription="carousel"');
     expect(markup).toContain('aria-label="Atelier photos"');
     expect(markup).toContain('tabindex="0"');
-    expect(markup.match(/aria-roledescription="slide"/g)).toHaveLength(29);
-    expect(markup.match(/loading="lazy"/g)).toHaveLength(29);
+    expect(markup.match(/aria-roledescription="slide"/g)).toHaveLength(26);
+    expect(markup.match(/loading="lazy"/g)).toHaveLength(26);
     expect(markup).toContain("/images/carrousel/floral-chiffon-dress.webp");
   });
 
@@ -35,7 +35,7 @@ describe("Gallery", () => {
     expect(markup).toMatch(/<button[^>]*aria-label="Previous photos"[^>]*disabled=""/);
     expect(markup).toContain('aria-label="Next photos"');
     expect(markup).toContain('aria-controls="gallery-track"');
-    expect(markup).toContain("1 / 29");
+    expect(markup).toContain("1 / 26");
     expect(markup).toContain("Swipe or use the arrows to explore.");
   });
 });

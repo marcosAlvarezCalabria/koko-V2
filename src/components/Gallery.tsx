@@ -5,19 +5,24 @@ import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 
 const galleryImages = [
   {
-    src: "/images/carrousel/demo-sewing-detail.jpg",
-    alt: "Detailed clothing alteration work by Koko Atelier, Galway",
-    caption: "Careful stitching"
+    src: "/images/carrousel/pale-blue-occasion-dress.webp",
+    alt: "Pale blue ruched occasion dress displayed on a mannequin at Koko Atelier",
+    caption: "Soft blue draping"
   },
   {
-    src: "/images/carrousel/red-ruffle-dress-detail.jpg",
-    alt: "Occasion wear alteration detail by Koko Atelier, Galway",
-    caption: "Ruffle detail"
+    src: "/images/carrousel/blue-gold-embellished-dress.webp",
+    alt: "Pale blue dress with gold embellishment around the neckline and waist",
+    caption: "Gold embellishment"
   },
   {
-    src: "/images/carrousel/demo-machine-work.jpg",
-    alt: "Professional garment sewing at Koko Atelier, Galway",
-    caption: "Precision in every seam"
+    src: "/images/carrousel/floral-chiffon-dress.webp",
+    alt: "Long chiffon dress with a blue and yellow floral print hanging in the atelier",
+    caption: "Floral chiffon"
+  },
+  {
+    src: "/images/carrousel/black-sequin-dress.webp",
+    alt: "Black dress with large reflective sequins hanging in the fitting area",
+    caption: "Sequin finish"
   },
   {
     src: "/images/carrousel/red-evening-dress.jpg",
@@ -30,14 +35,9 @@ const galleryImages = [
     caption: "Embellished bodice"
   },
   {
-    src: "/images/carrousel/demo-fabric-detail.jpg",
-    alt: "Fabric shaping during tailoring at Koko Atelier, Galway",
-    caption: "Fabric and form"
-  },
-  {
-    src: "/images/carrousel/cream-corduroy-trousers.webp",
-    alt: "Cream corduroy trousers with waistband and pocket details on the atelier worktable",
-    caption: "Corduroy details"
+    src: "/images/carrousel/bridal-alteration.jpg",
+    alt: "Ivory bridal gown with a full skirt photographed beside a fountain",
+    caption: "Bridal silhouette"
   },
   {
     src: "/images/carrousel/black-beaded-dress-atelier.webp",
@@ -45,19 +45,34 @@ const galleryImages = [
     caption: "Black beadwork"
   },
   {
-    src: "/images/carrousel/black-rosette-trousers.webp",
-    alt: "Black trousers with fabric rosette details hanging in the atelier",
-    caption: "Rosette details"
-  },
-  {
     src: "/images/carrousel/red-satin-dress.webp",
     alt: "Red satin dress with thin straps displayed in the atelier",
     caption: "Red satin"
   },
   {
-    src: "/images/carrousel/blue-gold-embellished-dress.webp",
-    alt: "Pale blue dress with gold embellishment around the neckline and waist",
-    caption: "Gold embellishment"
+    src: "/images/carrousel/ivory-dress-display.webp",
+    alt: "Long ivory dress hanging beside the fitting curtain in the atelier",
+    caption: "Ivory silhouette"
+  },
+  {
+    src: "/images/carrousel/WhatsApp%20Image%202026-12-16%20at%2007.49.28%20(10).jpeg",
+    alt: "Black and silver sequin dress hanging beside the fitting curtains",
+    caption: "Silver and black sequins"
+  },
+  {
+    src: "/images/carrousel/red-ruffle-dress-detail.jpg",
+    alt: "Occasion wear alteration detail by Koko Atelier, Galway",
+    caption: "Ruffle detail"
+  },
+  {
+    src: "/images/carrousel/cream-corduroy-trousers.webp",
+    alt: "Cream corduroy trousers with waistband and pocket details on the atelier worktable",
+    caption: "Corduroy details"
+  },
+  {
+    src: "/images/carrousel/black-rosette-trousers.webp",
+    alt: "Black trousers with fabric rosette details hanging in the atelier",
+    caption: "Rosette details"
   },
   {
     src: "/images/carrousel/leather-jacket-cuff.webp",
@@ -68,21 +83,6 @@ const galleryImages = [
     src: "/images/carrousel/embroidered-navy-blazer.webp",
     alt: "Navy blazer with gold embroidered motifs and gold buttons on the worktable",
     caption: "Embroidered tailoring"
-  },
-  {
-    src: "/images/carrousel/black-sequin-dress.webp",
-    alt: "Black dress with large reflective sequins hanging in the fitting area",
-    caption: "Sequin finish"
-  },
-  {
-    src: "/images/carrousel/pale-blue-occasion-dress.webp",
-    alt: "Pale blue ruched occasion dress displayed on a mannequin at Koko Atelier",
-    caption: "Soft blue draping"
-  },
-  {
-    src: "/images/carrousel/ivory-dress-display.webp",
-    alt: "Long ivory dress hanging beside the fitting curtain in the atelier",
-    caption: "Ivory silhouette"
   },
   {
     src: "/images/carrousel/pinned-jacket-lining.webp",
@@ -100,16 +100,6 @@ const galleryImages = [
     caption: "At the cutting table"
   },
   {
-    src: "/images/carrousel/floral-chiffon-dress.webp",
-    alt: "Long chiffon dress with a blue and yellow floral print hanging in the atelier",
-    caption: "Floral chiffon"
-  },
-  {
-    src: "/images/carrousel/bridal-alteration.jpg",
-    alt: "Ivory bridal gown with a full skirt photographed beside a fountain",
-    caption: "Bridal silhouette"
-  },
-  {
     src: "/images/carrousel/tailored-jacket.jpg",
     alt: "Navy tailored jacket displayed on a mannequin",
     caption: "Tailored proportions"
@@ -118,11 +108,6 @@ const galleryImages = [
     src: "/images/carrousel/tailoring-tools.jpg",
     alt: "Scissors, measuring tape and pattern weights beside a sewing machine",
     caption: "Tools of the craft"
-  },
-  {
-    src: "/images/carrousel/WhatsApp%20Image%202026-12-16%20at%2007.49.28%20(10).jpeg",
-    alt: "Black and silver sequin dress hanging beside the fitting curtains",
-    caption: "Silver and black sequins"
   },
   {
     src: "/images/carrousel/WhatsApp%20Image%202026-12-16%20at%2007.49.28%20(9).jpeg",
