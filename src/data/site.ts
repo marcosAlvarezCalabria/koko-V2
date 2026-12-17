@@ -40,8 +40,8 @@ export const services = [
     title: "Zip Repairs",
     href: "/zip-repairs-galway/",
     description: "Zip assessment, replacement and related fastening repairs.",
-    image: "/images/services/coats-jackets.png",
-    imageAlt: "Green coat zip being checked by a tailor"
+    image: "/images/services/zip-repairs.png",
+    imageAlt: "Close-up illustration of a brass zip being repaired on navy fabric"
   }
 ];
 
