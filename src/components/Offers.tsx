@@ -2,7 +2,7 @@ export function Offers() {
   return (
     <section id="offers" aria-labelledby="offers-title" className="scroll-mt-24 pb-8 md:pb-12">
       <div className="container-page">
-        <div className="mx-auto grid max-w-4xl items-center gap-6 rounded-2xl bg-[#f8e5ac] p-4 text-brand-900 md:grid-cols-2 md:gap-8 md:p-5">
+        <div className="mx-auto grid max-w-4xl items-center gap-6 rounded-2xl bg-[#fbf6e8] p-4 text-brand-900 md:grid-cols-2 md:gap-8 md:p-5">
           <img
             src="/images/services/three-for-two-alterations.webp"
             alt="Koko Atelier Galway 3 for 2 clothing alterations offer poster"
