@@ -20,6 +20,7 @@ describe("ExpressService", () => {
     expect(section).toContain('id="' + target.hash.slice(1) + '"');
     expect(header).toContain('aria-label="Request a quote"');
     expect(header).toContain(">Quote</span>");
+    expect(header).toContain(">Express</span>");
     expect(header).toContain(">+10%</span>");
   });
 

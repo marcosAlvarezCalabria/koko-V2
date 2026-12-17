@@ -1,4 +1,4 @@
-import { MessageCircle, Zap } from "lucide-react";
+import { MessageCircle, Timer } from "lucide-react";
 
 import { siteConfig } from "@/data/site";
 
@@ -25,16 +25,19 @@ export function Header() {
             aria-label="Express alterations, 10% surcharge"
             className="inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-[#a8843f] bg-[#fbf6e8] px-3 py-2 text-sm font-semibold text-brand-900 transition-colors hover:bg-[#f4ead1]"
           >
-            <Zap size={18} aria-hidden="true" />
-            <span className="sm:hidden">+10%</span>
+            <Timer size={20} aria-hidden="true" />
+            <span className="flex flex-col items-start leading-tight sm:hidden">
+              <span>Express</span>
+              <span className="text-xs">+10%</span>
+            </span>
             <span className="hidden sm:inline">Express +10%</span>
           </a>
           <a
             href="/#contact"
             aria-label="Request a quote"
-            className="inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-brand-900 px-3 py-2 text-sm font-medium text-white sm:px-4"
+            className="inline-flex min-h-11 shrink-0 items-center justify-center gap-1 whitespace-nowrap rounded-full bg-brand-900 px-2 py-2 text-xs font-medium text-white sm:gap-1.5 sm:px-4 sm:text-sm"
           >
-            <MessageCircle size={18} aria-hidden="true" />
+            <MessageCircle size={18} className="h-4 w-4 sm:h-[18px] sm:w-[18px]" aria-hidden="true" />
             <span className="sm:hidden">Quote</span>
             <span className="hidden sm:inline">Request a quote</span>
           </a>
