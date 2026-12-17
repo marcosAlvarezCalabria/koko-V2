@@ -11,7 +11,7 @@ describe("ExpressService", () => {
   it("links the header's Express action to the service section on the home page", () => {
     const header = renderToStaticMarkup(<Header />);
     const section = renderToStaticMarkup(<ExpressService />);
-    const expressLink = header.match(/<a[^>]*href="([^"]+)"[^>]*aria-label="Express alterations, 10% surcharge"/);
+    const expressLink = header.match(/<a[^>]*href="([^"]+)"[^>]*aria-label="Express alterations"/);
 
     expect(expressLink).not.toBeNull();
     const target = new URL(expressLink![1], "https://kokoatelier.ie/dress-alterations-galway/");
@@ -21,7 +21,8 @@ describe("ExpressService", () => {
     expect(header).toContain('aria-label="Request a quote"');
     expect(header).toContain(">Quote</span>");
     expect(header).toContain(">Express</span>");
-    expect(header).toContain(">+10%</span>");
+    expect(header).not.toContain("10%");
+    expect(section).toContain("+10%");
   });
 
   it("shows the supplied sign and the same surcharge as the guide prices", () => {

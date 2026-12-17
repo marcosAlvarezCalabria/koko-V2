@@ -22,15 +22,11 @@ export function Header() {
         <div className="flex items-center justify-center gap-2">
           <a
             href="/#express"
-            aria-label="Express alterations, 10% surcharge"
-            className="inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-[#a8843f] bg-[#fbf6e8] px-3 py-2 text-sm font-semibold text-brand-900 transition-colors hover:bg-[#f4ead1]"
+            aria-label="Express alterations"
+            className="inline-flex min-h-11 shrink-0 items-center justify-center gap-1 whitespace-nowrap rounded-full border border-[#a8843f] bg-[#fbf6e8] px-2.5 py-2 text-xs font-semibold text-brand-900 transition-colors hover:bg-[#f4ead1] sm:gap-1.5 sm:px-3 sm:text-sm"
           >
-            <Timer size={20} aria-hidden="true" />
-            <span className="flex flex-col items-start leading-tight sm:hidden">
-              <span>Express</span>
-              <span className="text-xs">+10%</span>
-            </span>
-            <span className="hidden sm:inline">Express +10%</span>
+            <Timer size={18} aria-hidden="true" />
+            <span>Express</span>
           </a>
           <a
             href="/#contact"
