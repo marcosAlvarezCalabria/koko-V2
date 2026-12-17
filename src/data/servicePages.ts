@@ -28,7 +28,7 @@ export const servicePages: ServicePage[] = [
       "A good alteration should make the garment feel natural on you. At Koko Atelier, each piece is assessed in person so the fit, fabric and finish can be considered before any work begins.",
       "Bring everyday clothing, workwear or an outfit for an important occasion to our Galway city atelier. We will discuss what can be changed, explain the approach and confirm the price after seeing the garment."
     ],
-    image: "/images/atelier-work.jpg",
+    image: "/images/liudmila/atelier-work.jpg",
     imageAlt: "Garment alteration work inside Koko Atelier Galway",
     services: ["Trouser and jeans alterations", "Dress and skirt alterations", "Suit and jacket adjustments", "Zip replacement and repairs", "Bridal and occasion wear", "Sleeve, hem and waist adjustments"],
     preparation: ["Bring the shoes you plan to wear when the hem length matters.", "Wear the usual undergarments for fitted dresses and occasion wear.", "Tell us how you want the garment to feel as well as how you want it to look."],
@@ -48,7 +48,7 @@ export const servicePages: ServicePage[] = [
       "A wedding dress fitting is about more than shortening a hem. The shape, support, movement and final proportions all need to work together with your shoes and undergarments.",
       "Koko Atelier provides personal bridal fittings in Galway for wedding dresses and bridal-party garments. We assess the construction carefully and agree the alteration plan before work begins."
     ],
-    image: "/images/bridal-alteration.jpg",
+    image: "/images/carrousel/bridal-alteration.jpg",
     imageAlt: "Detailed bridal dress alteration at Koko Atelier Galway",
     services: ["Wedding dress hems", "Bodice and waist adjustments", "Strap and sleeve alterations", "Bridesmaid dress alterations", "Zip and fastening adjustments", "Careful finishing for lace and embellishment"],
     preparation: ["Bring your wedding shoes or shoes of the same height.", "Wear the undergarments or shapewear intended for the day.", "Bring any accessories that affect the neckline, waist or hem.", "Contact us early enough to allow for assessment and any follow-up fitting."],
@@ -68,7 +68,7 @@ export const servicePages: ServicePage[] = [
       "The right changes can help a dress sit cleanly through the shoulders, waist and hem without losing its original character. Fabric, lining and construction all influence what is possible.",
       "We alter everyday dresses, evening wear and special-occasion garments at our Galway atelier. Bring the dress for an in-person assessment and we will talk through the most suitable options."
     ],
-    image: "/images/red-evening-dress.jpg",
+    image: "/images/carrousel/red-evening-dress.jpg",
     imageAlt: "Red evening dress prepared for alteration in Galway",
     services: ["Dress and skirt hemming", "Taking in or letting out", "Strap and shoulder adjustments", "Sleeve alterations", "Zip replacement", "Shape and fit refinements"],
     preparation: ["Bring the shoes that will be worn with the dress.", "Wear the intended undergarments for a close or structured fit.", "Bring a reference photo if you are considering a visible restyle."],
@@ -88,7 +88,7 @@ export const servicePages: ServicePage[] = [
       "A suit works as a whole: jacket length, sleeve break, trouser line and waist shape need to feel balanced together. Small adjustments can make a meaningful difference to how it sits and moves.",
       "Koko Atelier assesses suits and tailored separates in person in Galway. We will explain which changes are practical for the garment and confirm the work before beginning."
     ],
-    image: "/images/tailored-jacket.jpg",
+    image: "/images/carrousel/tailored-jacket.jpg",
     imageAlt: "Tailored jacket being prepared for suit alterations in Galway",
     services: ["Jacket sleeve shortening", "Jacket waist adjustments", "Trouser hemming", "Trouser tapering", "Trouser waist adjustments", "Minor repairs and finishing"],
     preparation: ["Bring the shirt and shoes you expect to wear with the suit.", "Empty all pockets before the fitting.", "Explain whether the suit is for daily wear or a particular occasion."],

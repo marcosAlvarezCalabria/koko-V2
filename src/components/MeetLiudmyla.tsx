@@ -10,7 +10,7 @@ export function MeetLiudmyla() {
         <div className="grid h-[28rem] grid-cols-5 grid-rows-6 gap-3 sm:h-[34rem] sm:gap-4">
           <div className="relative col-span-3 row-span-6 overflow-hidden rounded-2xl">
             <ParallaxImage
-              src="/images/liudmyla-portrait.jpg"
+              src="/images/liudmila/liudmyla-portrait.jpg"
               alt="Liudmyla Arnautova in her bright design studio"
               priority={false}
               sizes="(min-width: 1024px) 28vw, 60vw"
@@ -21,7 +21,7 @@ export function MeetLiudmyla() {
 
           <div className="relative col-span-2 col-start-4 row-span-5 row-start-2 overflow-hidden rounded-2xl">
             <ParallaxImage
-              src="/images/atelier-work.jpg"
+              src="/images/liudmila/atelier-work.jpg"
               alt="Liudmyla working carefully at Koko Atelier Galway"
               sizes="(min-width: 1024px) 18vw, 40vw"
               depth="deep"

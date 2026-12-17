@@ -5,139 +5,149 @@ import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 
 const galleryImages = [
   {
-    src: "/images/demo-dressmaker.jpg",
-    alt: "Garment alteration at a sewing machine by Koko Atelier, Galway",
-    caption: "At the worktable"
-  },
-  {
-    src: "/images/demo-sewing-detail.jpg",
+    src: "/images/carrousel/demo-sewing-detail.jpg",
     alt: "Detailed clothing alteration work by Koko Atelier, Galway",
     caption: "Careful stitching"
   },
   {
-    src: "/images/red-ruffle-dress-detail.jpg",
+    src: "/images/carrousel/red-ruffle-dress-detail.jpg",
     alt: "Occasion wear alteration detail by Koko Atelier, Galway",
     caption: "Ruffle detail"
   },
   {
-    src: "/images/white-flower-girl-dress-front.jpg",
-    alt: "Bridal and occasion dress tailoring by Koko Atelier, Galway",
-    caption: "Sculptural florals"
-  },
-  {
-    src: "/images/white-bow-dress-back.jpg",
-    alt: "Dress alteration with organza bow detail by Koko Atelier, Galway",
-    caption: "Organza volume"
-  },
-  {
-    src: "/images/demo-vintage-atelier.jpg",
-    alt: "Tailor fitting a garment at Koko Atelier, Galway",
-    caption: "A personal craft"
-  },
-  {
-    src: "/images/white-rosette-dress-back.jpg",
-    alt: "Bridal dress alteration finish by Koko Atelier, Galway",
-    caption: "Rosette finish"
-  },
-  {
-    src: "/images/demo-machine-work.jpg",
+    src: "/images/carrousel/demo-machine-work.jpg",
     alt: "Professional garment sewing at Koko Atelier, Galway",
     caption: "Precision in every seam"
   },
   {
-    src: "/images/red-evening-dress.jpg",
+    src: "/images/carrousel/red-evening-dress.jpg",
     alt: "Evening dress tailoring by Koko Atelier, Galway",
     caption: "Evening silhouette"
   },
   {
-    src: "/images/ivory-embellished-dress.jpg",
+    src: "/images/carrousel/ivory-embellished-dress.jpg",
     alt: "Embellished dress alteration by Koko Atelier, Galway",
     caption: "Embellished bodice"
   },
   {
-    src: "/images/demo-fabric-detail.jpg",
+    src: "/images/carrousel/demo-fabric-detail.jpg",
     alt: "Fabric shaping during tailoring at Koko Atelier, Galway",
     caption: "Fabric and form"
   },
   {
-    src: "/images/cream-corduroy-trousers.webp",
+    src: "/images/carrousel/cream-corduroy-trousers.webp",
     alt: "Cream corduroy trousers with waistband and pocket details on the atelier worktable",
     caption: "Corduroy details"
   },
   {
-    src: "/images/black-beaded-dress-atelier.webp",
+    src: "/images/carrousel/black-beaded-dress-atelier.webp",
     alt: "Black beaded dress on a mannequin beside the counter at Koko Atelier, Galway",
     caption: "Black beadwork"
   },
   {
-    src: "/images/atelier/black-rosette-trousers.webp",
+    src: "/images/carrousel/black-rosette-trousers.webp",
     alt: "Black trousers with fabric rosette details hanging in the atelier",
     caption: "Rosette details"
   },
   {
-    src: "/images/atelier/red-satin-dress.webp",
+    src: "/images/carrousel/red-satin-dress.webp",
     alt: "Red satin dress with thin straps displayed in the atelier",
     caption: "Red satin"
   },
   {
-    src: "/images/atelier/blue-gold-embellished-dress.webp",
+    src: "/images/carrousel/blue-gold-embellished-dress.webp",
     alt: "Pale blue dress with gold embellishment around the neckline and waist",
     caption: "Gold embellishment"
   },
   {
-    src: "/images/atelier/leather-jacket-cuff.webp",
+    src: "/images/carrousel/leather-jacket-cuff.webp",
     alt: "Close-up of a black leather jacket cuff with a zip and press stud",
     caption: "Leather cuff detail"
   },
   {
-    src: "/images/atelier/embroidered-navy-blazer.webp",
+    src: "/images/carrousel/embroidered-navy-blazer.webp",
     alt: "Navy blazer with gold embroidered motifs and gold buttons on the worktable",
     caption: "Embroidered tailoring"
   },
   {
-    src: "/images/atelier/black-sequin-dress.webp",
+    src: "/images/carrousel/black-sequin-dress.webp",
     alt: "Black dress with large reflective sequins hanging in the fitting area",
     caption: "Sequin finish"
   },
   {
-    src: "/images/atelier/pale-blue-occasion-dress.webp",
+    src: "/images/carrousel/pale-blue-occasion-dress.webp",
     alt: "Pale blue ruched occasion dress displayed on a mannequin at Koko Atelier",
     caption: "Soft blue draping"
   },
   {
-    src: "/images/atelier/ivory-dress-display.webp",
+    src: "/images/carrousel/ivory-dress-display.webp",
     alt: "Long ivory dress hanging beside the fitting curtain in the atelier",
     caption: "Ivory silhouette"
   },
   {
-    src: "/images/atelier/pinned-jacket-lining.webp",
+    src: "/images/carrousel/pinned-jacket-lining.webp",
     alt: "Jacket sleeve lining held in place with coloured pins on the worktable",
     caption: "Pinned with care"
   },
   {
-    src: "/images/atelier/embellished-black-waistband.webp",
+    src: "/images/carrousel/embellished-black-waistband.webp",
     alt: "Black satin garment with a waistband decorated with silver-coloured stones",
     caption: "Embellished waistband"
   },
   {
-    src: "/images/atelier/navy-jacket-worktable.webp",
+    src: "/images/carrousel/navy-jacket-worktable.webp",
     alt: "Navy jacket panels laid out on the worktable beside the Koko sign",
     caption: "At the cutting table"
   },
   {
-    src: "/images/atelier/floral-chiffon-dress.webp",
+    src: "/images/carrousel/floral-chiffon-dress.webp",
     alt: "Long chiffon dress with a blue and yellow floral print hanging in the atelier",
     caption: "Floral chiffon"
   },
   {
-    src: "/images/creative-team.jpg",
-    alt: "Creative garment tailoring project by Koko Atelier, Galway",
-    caption: "Made together"
+    src: "/images/carrousel/bridal-alteration.jpg",
+    alt: "Ivory bridal gown with a full skirt photographed beside a fountain",
+    caption: "Bridal silhouette"
   },
   {
-    src: "/images/hero-video-poster.jpg",
-    alt: "Clothing alterations and machine sewing at Koko Atelier, Galway",
-    caption: "In the making"
+    src: "/images/carrousel/tailored-jacket.jpg",
+    alt: "Navy tailored jacket displayed on a mannequin",
+    caption: "Tailored proportions"
+  },
+  {
+    src: "/images/carrousel/tailoring-tools.jpg",
+    alt: "Scissors, measuring tape and pattern weights beside a sewing machine",
+    caption: "Tools of the craft"
+  },
+  {
+    src: "/images/carrousel/WhatsApp%20Image%202026-12-16%20at%2007.49.28%20(10).jpeg",
+    alt: "Black and silver sequin dress hanging beside the fitting curtains",
+    caption: "Silver and black sequins"
+  },
+  {
+    src: "/images/carrousel/WhatsApp%20Image%202026-12-16%20at%2007.49.28%20(9).jpeg",
+    alt: "Embellished dresses displayed in the Koko Atelier shop window",
+    caption: "Atelier window"
+  },
+  {
+    src: "/images/carrousel/WhatsApp%20Image%202026-12-16%20at%2008.02.12.jpeg",
+    alt: "Pale blue zip hoodie and matching shorts with white decorative patches",
+    caption: "Everyday details"
+  },
+  {
+    src: "/images/carrousel/WhatsApp%20Image%202026-12-16%20at%2008.02.121.jpeg",
+    alt: "Multicoloured patterned fabric panels laid out on the cutting table",
+    caption: "Pattern and colour"
+  },
+  {
+    src: "/images/carrousel/WhatsApp%20Image%202026-12-16%20at%2008.02.34.jpeg",
+    alt: "Blue jeans with green and gold patterned fabric at the hems",
+    caption: "Denim with a personal touch"
+  },
+  {
+    src: "/images/carrousel/WhatsApp%20Image%202026-12-16%20at%2008.02.35.4jpeg.jpeg",
+    alt: "Red fabric marked with chalk pattern lines beside a measuring tape",
+    caption: "From pattern to garment"
   }
 ];
 
