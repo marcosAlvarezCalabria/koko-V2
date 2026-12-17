@@ -5,8 +5,24 @@ import { priceGroups } from "@/data/site";
 import { getServicePage, servicePaths } from "@/data/servicePages";
 import { buildSitemapXml } from "@/lib/seo/buildSitemap";
 import { ExpressService } from "./ExpressService";
+import { Header } from "./Header";
 
 describe("ExpressService", () => {
+  it("links the header's Express action to the service section on the home page", () => {
+    const header = renderToStaticMarkup(<Header />);
+    const section = renderToStaticMarkup(<ExpressService />);
+    const expressLink = header.match(/<a[^>]*href="([^"]+)"[^>]*aria-label="Express alterations, 10% surcharge"/);
+
+    expect(expressLink).not.toBeNull();
+    const target = new URL(expressLink![1], "https://kokoatelier.ie/dress-alterations-galway/");
+    expect(target.pathname).toBe("/");
+    expect(target.hash).toBe("#express");
+    expect(section).toContain('id="' + target.hash.slice(1) + '"');
+    expect(header).toContain('aria-label="Request a quote"');
+    expect(header).toContain(">Quote</span>");
+    expect(header).toContain(">+10%</span>");
+  });
+
   it("shows the supplied sign and the same surcharge as the guide prices", () => {
     const markup = renderToStaticMarkup(<ExpressService />);
     const expressPrice = priceGroups.flatMap((group) => group.items)

@@ -1,14 +1,16 @@
+import { MessageCircle, Zap } from "lucide-react";
+
 import { siteConfig } from "@/data/site";
 
 export function Header() {
   return (
     <header className="sticky top-0 z-50 border-b bg-white/95 backdrop-blur">
-      <div className="container-page flex h-18 items-center justify-between py-4">
-        <a href="/" className="font-semibold text-brand-900">
+      <div className="container-page grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-3 py-3 xl:flex xl:justify-between xl:py-4">
+        <a href="/" className="text-sm font-semibold leading-tight text-brand-900 sm:text-base">
           {siteConfig.businessName}
         </a>
 
-        <nav className="hidden gap-6 text-sm md:flex">
+        <nav className="order-last col-span-2 hidden flex-wrap justify-center gap-x-6 gap-y-2 text-sm md:flex xl:order-none">
           <a href="/#services">Services</a>
           <a href="/#about">Meet Liudmyla</a>
           <a href="/#gallery">Our work</a>
@@ -17,12 +19,26 @@ export function Header() {
           <a href="/#contact">Contact</a>
         </nav>
 
-        <a
-          href="/#contact"
-          className="inline-flex items-center gap-2 rounded-full bg-brand-900 px-4 py-2 text-sm font-medium text-white"
-        >
-          Request a quote
-        </a>
+        <div className="flex items-center justify-center gap-2">
+          <a
+            href="/#express"
+            aria-label="Express alterations, 10% surcharge"
+            className="inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-[#a8843f] bg-[#fbf6e8] px-3 py-2 text-sm font-semibold text-brand-900 transition-colors hover:bg-[#f4ead1]"
+          >
+            <Zap size={18} aria-hidden="true" />
+            <span className="sm:hidden">+10%</span>
+            <span className="hidden sm:inline">Express +10%</span>
+          </a>
+          <a
+            href="/#contact"
+            aria-label="Request a quote"
+            className="inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full bg-brand-900 px-3 py-2 text-sm font-medium text-white sm:px-4"
+          >
+            <MessageCircle size={18} aria-hidden="true" />
+            <span className="sm:hidden">Quote</span>
+            <span className="hidden sm:inline">Request a quote</span>
+          </a>
+        </div>
       </div>
     </header>
   );
